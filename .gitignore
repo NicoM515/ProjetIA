@@ -1,0 +1,33 @@
+# Dependencies & toolchains
+node_modules/
+.rokit/
+
+# Build & Roblox binary outputs
+build/
+dist/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Graphify generated artifacts
+graphify-out/
+
+# Heavy 3D & media files
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.mtl
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.wav
+*.ogg
+
+# Rojo sourcemap
+sourcemap.json

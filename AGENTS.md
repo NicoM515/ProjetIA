@@ -1,0 +1,8 @@
+# Invariants — projetIA (Roblox Studio + Rojo / Luau)
+
+- **Graphify** : consulter `graphify-out/graph.json` (`graphify def/callers/query`) en priorité avant tout scan brut ; exécuter `graphify update .` après édition.
+- **Rojo & Studio** : `src/server/` (`*.server.luau`, `*.luau`) -> `ServerScriptService.Server`, `src/client/` (`*.client.luau`, `*.luau`) -> `StarterPlayerScripts.Client`, `src/shared/` (`*.luau`) -> `ReplicatedStorage.Shared`. Scripts édités sur disque uniquement ; Studio gère 3D, UI visuelle et playtests. Interdiction de modifier `default.project.json` sans accord ; garder `"$ignoreUnknownInstances": true` sur les services partagés.
+- **Luau moderne** : `--!strict` ligne 1, éviter `:: any`, utiliser `game:GetService()`, `task.*` (`wait/spawn/defer/delay`), `Instance:Destroy()`, `PVInstance:PivotTo()`, `WorldRoot:Raycast()`, `Animator:LoadAnimation()`, `Parent` en dernier. Bannir `wait/spawn/delay`, `BodyMover`, `FindPartOnRay`, `Instance:Remove()`, `Instance.new(cls, parent)` et toute API inventée.
+- **Sécurité & Mémoire** : autorité serveur, validation stricte de chaque `RemoteEvent`, bannir `RemoteFunction:InvokeClient()`. Persistance via `ProfileStore` ou `UpdateAsync` sous `pcall` + `BindToClose` (jamais `SetAsync` brut). Déconnecter chaque `RBXScriptConnection` (ou `Trove`/`Janitor`) et purger sur `PlayerRemoving`.
+- **Workflow & Quotas** : `/plan` au-delà de 3 fichiers ; diffs minimaux sans reformatage hors portée ; règle des 3 échecs (stopper et proposer un reset propre) ; lancer `selene src/`, `luau-lsp` et `rojo build` avant de conclure.
+- **Passation** : mettre à jour `HANDOFF.md` avant `/clear` ou fin de session ; le lire si demandé.
